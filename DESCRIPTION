@@ -26,7 +26,6 @@ Suggests: R6, fastmatch, data.table (>= 1.9.8), devtools, ggplot2,
         3.0.4), tinytest (>= 1.1.0), tibble
 License: BSD_3_clause + file LICENSE
 VignetteBuilder: knitr
-RoxygenNote: 7.3.3
 Collate: 'AssertCollection.R' 'allMissing.R' 'anyInfinite.R'
         'anyMissing.R' 'anyNaN.R' 'asInteger.R' 'assert.R' 'helper.R'
         'makeExpectation.R' 'makeTest.R' 'makeAssertion.R'
@@ -54,3 +53,4 @@ Author: Michel Lang [cre, aut] (ORCID: <https://orcid.org/0000-0001-9754-0393>),
 Maintainer: Michel Lang <michellang@gmail.com>
 Repository: CRAN
 Date/Publication: 2026-02-03 08:40:02 UTC
+Config/roxygen2/version: 8.1.1

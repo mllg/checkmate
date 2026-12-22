@@ -119,14 +119,14 @@ assert(
 testClass(x, "bar", ordered = TRUE)
 }
 \seealso{
-Other attributes: 
-\code{\link{checkMultiClass}()},
-\code{\link{checkNamed}()},
-\code{\link{checkNames}()}
+Other attributes:
+\code{\link[=checkMultiClass]{checkMultiClass()}},
+\code{\link[=checkNamed]{checkNamed()}},
+\code{\link[=checkNames]{checkNames()}}
 
-Other classes: 
-\code{\link{checkMultiClass}()},
-\code{\link{checkR6}()}
+Other classes:
+\code{\link[=checkMultiClass]{checkMultiClass()}},
+\code{\link[=checkR6]{checkR6()}}
 }
 \concept{attributes}
 \concept{classes}

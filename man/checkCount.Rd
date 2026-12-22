@@ -146,12 +146,12 @@ testCount(1)
 testCount(-1)
 }
 \seealso{
-Other scalars: 
-\code{\link{checkFlag}()},
-\code{\link{checkInt}()},
-\code{\link{checkNumber}()},
-\code{\link{checkScalar}()},
-\code{\link{checkScalarNA}()},
-\code{\link{checkString}()}
+Other scalars:
+\code{\link[=checkFlag]{checkFlag()}},
+\code{\link[=checkInt]{checkInt()}},
+\code{\link[=checkNumber]{checkNumber()}},
+\code{\link[=checkScalar]{checkScalar()}},
+\code{\link[=checkScalarNA]{checkScalarNA()}},
+\code{\link[=checkString]{checkString()}}
 }
 \concept{scalars}

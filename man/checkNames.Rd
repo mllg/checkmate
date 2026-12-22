@@ -177,9 +177,9 @@ cn = c("Species", "Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width")
 assertNames(names(iris), permutation.of = cn)
 }
 \seealso{
-Other attributes: 
-\code{\link{checkClass}()},
-\code{\link{checkMultiClass}()},
-\code{\link{checkNamed}()}
+Other attributes:
+\code{\link[=checkClass]{checkClass()}},
+\code{\link[=checkMultiClass]{checkMultiClass()}},
+\code{\link[=checkNamed]{checkNamed()}}
 }
 \concept{attributes}

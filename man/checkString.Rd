@@ -179,12 +179,12 @@ testString("a")
 testString(letters)
 }
 \seealso{
-Other scalars: 
-\code{\link{checkCount}()},
-\code{\link{checkFlag}()},
-\code{\link{checkInt}()},
-\code{\link{checkNumber}()},
-\code{\link{checkScalar}()},
-\code{\link{checkScalarNA}()}
+Other scalars:
+\code{\link[=checkCount]{checkCount()}},
+\code{\link[=checkFlag]{checkFlag()}},
+\code{\link[=checkInt]{checkInt()}},
+\code{\link[=checkNumber]{checkNumber()}},
+\code{\link[=checkScalar]{checkScalar()}},
+\code{\link[=checkScalarNA]{checkScalarNA()}}
 }
 \concept{scalars}

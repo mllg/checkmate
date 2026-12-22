@@ -118,9 +118,9 @@ testFileExists(file.path(R.home(), "COPYING"), access = "r")
 testFileExists(file.path(R.home(), "COPYING"), access = "rw")
 }
 \seealso{
-Other filesystem: 
-\code{\link{checkAccess}()},
-\code{\link{checkDirectoryExists}()},
-\code{\link{checkPathForOutput}()}
+Other filesystem:
+\code{\link[=checkAccess]{checkAccess()}},
+\code{\link[=checkDirectoryExists]{checkDirectoryExists()}},
+\code{\link[=checkPathForOutput]{checkPathForOutput()}}
 }
 \concept{filesystem}

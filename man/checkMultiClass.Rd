@@ -85,14 +85,14 @@ checkMultiClass(x, c("foo", "bar"))
 checkMultiClass(x, c("foo", "foobar"))
 }
 \seealso{
-Other attributes: 
-\code{\link{checkClass}()},
-\code{\link{checkNamed}()},
-\code{\link{checkNames}()}
+Other attributes:
+\code{\link[=checkClass]{checkClass()}},
+\code{\link[=checkNamed]{checkNamed()}},
+\code{\link[=checkNames]{checkNames()}}
 
-Other classes: 
-\code{\link{checkClass}()},
-\code{\link{checkR6}()}
+Other classes:
+\code{\link[=checkClass]{checkClass()}},
+\code{\link[=checkR6]{checkR6()}}
 }
 \concept{attributes}
 \concept{classes}
