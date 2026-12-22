@@ -20,14 +20,15 @@
 #' @inheritParams checkVector
 #' @template tol
 #' @template var.name
+#' @template error.class
 #' @return Converted \code{x}.
 #' @export
 #' @examples
 #' asInteger(c(1, 2, 3))
 #' asCount(1)
 #' asInt(1)
-asInteger = function(x, tol = sqrt(.Machine$double.eps), lower = -Inf, upper = Inf, any.missing = TRUE, all.missing = TRUE, len = NULL, min.len = NULL, max.len = NULL, unique = FALSE, sorted = FALSE, names = NULL, .var.name = vname(x)) {
-  assertIntegerish(x, tol = tol, lower = lower, upper = upper, any.missing = any.missing, all.missing = all.missing, len = len, min.len = min.len, max.len = max.len, unique = unique, sorted = sorted, names = names, null.ok = FALSE, .var.name = .var.name)
+asInteger = function(x, tol = sqrt(.Machine$double.eps), lower = -Inf, upper = Inf, any.missing = TRUE, all.missing = TRUE, len = NULL, min.len = NULL, max.len = NULL, unique = FALSE, sorted = FALSE, names = NULL, .var.name = vname(x), .error.class = NULL) {
+  assertIntegerish(x, tol = tol, lower = lower, upper = upper, any.missing = any.missing, all.missing = all.missing, len = len, min.len = min.len, max.len = max.len, unique = unique, sorted = sorted, names = names, null.ok = FALSE, .var.name = .var.name, .error.class = .error.class)
   storage.mode(x) = "integer"
   x
 }
@@ -38,8 +39,8 @@ asInteger = function(x, tol = sqrt(.Machine$double.eps), lower = -Inf, upper = I
 #'  Default is \code{FALSE}.
 #' @template na.ok
 #' @export
-asCount = function(x, na.ok = FALSE, positive = FALSE, tol = sqrt(.Machine$double.eps), .var.name = vname(x)) {
-  assertCount(x, na.ok, positive, tol, .var.name = .var.name)
+asCount = function(x, na.ok = FALSE, positive = FALSE, tol = sqrt(.Machine$double.eps), .var.name = vname(x), .error.class = NULL) {
+  assertCount(x, na.ok, positive, tol, .var.name = .var.name, .error.class = .error.class)
   storage.mode(x) = "integer"
   x
 }
@@ -47,8 +48,8 @@ asCount = function(x, na.ok = FALSE, positive = FALSE, tol = sqrt(.Machine$doubl
 #' @rdname asInteger
 #' @template bounds
 #' @export
-asInt = function(x, na.ok = FALSE, lower = -Inf, upper = Inf, tol = sqrt(.Machine$double.eps), .var.name = vname(x)) {
-  assertInt(x, na.ok, lower, upper, tol, .var.name = .var.name)
+asInt = function(x, na.ok = FALSE, lower = -Inf, upper = Inf, tol = sqrt(.Machine$double.eps), .var.name = vname(x), .error.class = NULL) {
+  assertInt(x, na.ok, lower, upper, tol, .var.name = .var.name, .error.class = .error.class)
   storage.mode(x) = "integer"
   x
 }

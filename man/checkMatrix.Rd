@@ -57,7 +57,8 @@ assertMatrix(
   col.names = NULL,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_matrix(
@@ -75,7 +76,8 @@ assert_matrix(
   col.names = NULL,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testMatrix(
@@ -183,6 +185,11 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+Ignored if \code{add} is provided.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.

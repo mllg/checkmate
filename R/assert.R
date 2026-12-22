@@ -25,7 +25,7 @@
 #' collection <- makeAssertCollection()
 #' assert(checkChoice(x, c("a", "b")), checkDataFrame(x), add = collection)
 #' collection$getMessages()
-assert = function(..., combine = "or", .var.name = NULL, add = NULL) {
+assert = function(..., combine = "or", .var.name = NULL, add = NULL, .error.class = NULL) {
   assertChoice(combine, c("or", "and"))
   assertClass(add, "AssertCollection", .var.name = "add", null.ok = TRUE)
   dots = match.call(expand.dots = FALSE)$...
@@ -45,14 +45,14 @@ assert = function(..., combine = "or", .var.name = NULL, add = NULL) {
       msgs = sprintf("%s(%s): %s", vapply(dots, function(x) as.character(x)[1L], FUN.VALUE = NA_character_), .var.name, msgs)
       msgs = paste0(c("One of the following must apply:", strwrap(msgs, prefix = " * ")), collapse = "\n")
     }
-    mstopOrPush(res = msgs, v_name = .var.name, collection = add)
+    mstopOrPush(res = msgs, v_name = .var.name, collection = add, error.class = .error.class)
   } else {
     for (i in seq_along(dots)) {
       val = eval(dots[[i]], envir = env)
       if (!isTRUE(val)) {
         if (is.null(.var.name))
           .var.name = as.character(dots[[i]])[2L]
-        mstopOrPush(res = val, v_name = .var.name, collection = add)
+        mstopOrPush(res = val, v_name = .var.name, collection = add, error.class = .error.class)
       }
     }
   }
@@ -68,11 +68,13 @@ assert = function(..., combine = "or", .var.name = NULL, add = NULL) {
 #   Name(s) of the variable(s) whose assertion failed.
 # @param collection [\code{AssertCollection} | \code{NULL}]\cr
 #   See AssertCollection.
+# @param error.class [\code{character}]\cr
+#   Additional classes for the signaled condition.
 # @return mstopOrPush() throws an exception by calling
 #   mstop() if 'collection' is NULL, or
 #   pushes the error message to the collection otherwise.
 # @keywords internal
-mstopOrPush = function(res, v_name, collection = NULL) {
+mstopOrPush = function(res, v_name, collection = NULL, error.class = NULL) {
   if (!is.null(collection)) {
     v_name = sort(unique(v_name))
     prefix =
@@ -86,8 +88,8 @@ mstopOrPush = function(res, v_name, collection = NULL) {
       }
     collection$push(sprintf("%s: %s.", prefix, res))
   } else if (length(v_name) > 1L) {
-    mstop("Assertion failed. %s", res)
+    mstop("Assertion failed. %s", res, error.class = error.class)
   } else {
-    mstop("Assertion on '%s' failed: %s.", v_name, res)
+    mstop("Assertion on '%s' failed: %s.", v_name, res, error.class = error.class)
   }
 }

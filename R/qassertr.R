@@ -11,6 +11,7 @@
 #' @param rules [\code{character}]\cr
 #'   Set of rules. See \code{\link{qtest}}
 #' @template var.name
+#' @template error.class
 #' @return See \code{\link{qassert}}.
 #' @seealso \code{\link{qtest}}, \code{\link{qassert}}
 #' @useDynLib checkmate c_qassert
@@ -27,10 +28,10 @@
 #'
 #' # All list elements are numeric OR character
 #' qtestr(list(a = 1:3, b = rnorm(1), c = letters), c("N+", "S+"))
-qassertr = function(x, rules, .var.name = vname(x)) {
+qassertr = function(x, rules, .var.name = vname(x), .error.class = NULL) {
   res = .Call(c_qassert, x, rules, TRUE)
   if (!isTRUE(res))
-    mstop(qrmsg(x, res, .var.name), call. = sys.call(-1L))
+    mstop(qrmsg(x, res, .var.name), call. = sys.call(-1L), error.class = .error.class)
   invisible(x)
 }
 

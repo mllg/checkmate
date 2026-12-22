@@ -4,7 +4,14 @@
 \alias{matchArg}
 \title{Partial Argument Matching}
 \usage{
-matchArg(x, choices, several.ok = FALSE, .var.name = vname(x), add = NULL)
+matchArg(
+  x,
+  choices,
+  several.ok = FALSE,
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 }
 \arguments{
 \item{x}{[\code{character}]\cr
@@ -22,6 +29,10 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertions. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.}
 }
 \value{
 Subset of \code{choices}.

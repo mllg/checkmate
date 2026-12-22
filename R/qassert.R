@@ -9,6 +9,7 @@
 #' @param rules [\code{character}]\cr
 #'   Set of rules. See details.
 #' @template var.name
+#' @template error.class
 #' @return
 #'  \code{qassert} throws an \code{R} exception if object \code{x} does
 #'  not comply to at least one of the \code{rules} and returns the tested object invisibly
@@ -101,10 +102,10 @@
 #'
 #' # data frame with at least one column and no missing value in any column
 #' qtest(iris, "D+")
-qassert = function(x, rules, .var.name = vname(x)) {
+qassert = function(x, rules, .var.name = vname(x), .error.class = NULL) {
   res = .Call(c_qassert, x, rules, FALSE)
   if (!isTRUE(res))
-    mstop(qmsg(res, .var.name), call. = sys.call(-1L))
+    mstop(qmsg(res, .var.name), call. = sys.call(-1L), error.class = .error.class)
   invisible(x)
 }
 

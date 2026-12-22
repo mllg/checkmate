@@ -19,7 +19,8 @@ asInteger(
   unique = FALSE,
   sorted = FALSE,
   names = NULL,
-  .var.name = vname(x)
+  .var.name = vname(x),
+  .error.class = NULL
 )
 
 asCount(
@@ -27,7 +28,8 @@ asCount(
   na.ok = FALSE,
   positive = FALSE,
   tol = sqrt(.Machine$double.eps),
-  .var.name = vname(x)
+  .var.name = vname(x),
+  .error.class = NULL
 )
 
 asInt(
@@ -36,7 +38,8 @@ asInt(
   lower = -Inf,
   upper = Inf,
   tol = sqrt(.Machine$double.eps),
-  .var.name = vname(x)
+  .var.name = vname(x),
+  .error.class = NULL
 )
 }
 \arguments{
@@ -83,6 +86,10 @@ Note that you can use \code{\link{checkSubset}} to check for a specific set of n
 \item{.var.name}{[\code{character(1)}]\cr
 Name of the checked object to print in error messages. Defaults to
 the heuristic implemented in \code{\link{vname}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.}
 
 \item{na.ok}{[\code{logical(1)}]\cr
 Are missing values allowed? Default is \code{FALSE}.}

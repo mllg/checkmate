@@ -14,9 +14,9 @@ checkOS(os)
 
 check_os(os)
 
-assertOS(os, add = NULL, .var.name = NULL)
+assertOS(os, add = NULL, .var.name = NULL, .error.class = NULL)
 
-assert_os(os, add = NULL, .var.name = NULL)
+assert_os(os, add = NULL, .var.name = NULL, .error.class = NULL)
 
 testOS(os)
 
@@ -35,6 +35,11 @@ Collection to store assertion messages. See \code{\link{AssertCollection}}.}
 \item{.var.name}{[\code{character(1)}]\cr
 Name of the checked object to print in assertions. Defaults to
 the heuristic implemented in \code{\link{vname}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+Ignored if \code{add} is provided.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.

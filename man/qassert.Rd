@@ -6,7 +6,7 @@
 \alias{qexpect}
 \title{Quick argument checks on (builtin) R types}
 \usage{
-qassert(x, rules, .var.name = vname(x))
+qassert(x, rules, .var.name = vname(x), .error.class = NULL)
 
 qtest(x, rules)
 
@@ -22,6 +22,10 @@ Set of rules. See details.}
 \item{.var.name}{[\code{character(1)}]\cr
 Name of the checked object to print in error messages. Defaults to
 the heuristic implemented in \code{\link{vname}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.

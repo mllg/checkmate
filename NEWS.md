@@ -2,6 +2,14 @@
 * Failed assertions now signal a condition of class `"checkmate_error"` which
   inherits from `"simpleError"`. The condition can be created with the new
   function `checkmateError()` (#76, #221).
+* The condition also has a class for the failed assertion, e.g.
+  `"checkmate_data_frame"` for `assertDataFrame()`.
+* New argument `.error.class` for all assertions, `matchArg()`, `asInteger()`,
+  `asInt()`, `asCount()` and `reportAssertions()` to prepend custom classes to
+  the condition.
+* New argument `type.class` for `makeAssertionFunction()` to set the class for
+  custom assertions. Functions created with this version of
+  `makeAssertionFunction()` require at least this version at runtime.
 
 # Version 2.3.4
 * Removed deprecated calls to internal R functions.

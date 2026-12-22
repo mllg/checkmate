@@ -1,5 +1,22 @@
-mstop = function(msg, ..., call. = NULL) {
-  stop(checkmateError(sprintf(msg, ...), call.))
+mstop = function(msg, ..., call. = NULL, error.class = NULL, type.class = NULL) {
+  assertErrorClass(error.class)
+  stop(checkmateError(sprintf(msg, ...), call., c(error.class, type.class)))
+}
+
+# Must be called before classes are combined: c() would coerce invalid values to strings.
+assertErrorClass = function(error.class) {
+  assertCharacter(error.class, min.chars = 1L, any.missing = FALSE, null.ok = TRUE, .var.name = ".error.class")
+}
+
+# Derives the class of the signaled condition from the name of a check function, e.g.
+# "checkDataFrame", "check_data_frame" and "pkg::checkDataFrame" yield "checkmate_data_frame".
+# Returns NULL if there is no name, i.e. for a deparsed anonymous function.
+deriveTypeClass = function(fun.name) {
+  if (length(fun.name) != 1L || !grepl("^([[:alnum:]._]+:::?)?[[:alnum:]._]+$", fun.name))
+    return(NULL)
+  name = sub("^.*:", "", fun.name)
+  name = sub("^check([_.]+|(?=[A-Z0-9]))", "", name, perl = TRUE)
+  paste0("checkmate_", convertCamelCase(name))
 }
 
 `%and%` = function(lhs, rhs) {

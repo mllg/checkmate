@@ -107,6 +107,30 @@ Note that `assert(, combine = "or")` and `assert(, combine = "and")` allow to co
 combination of the specified checks, and that the former is the default.
 
 
+## Handling failed assertions
+
+All failed assertions signal a condition of class `checkmate_error`, preceded by a class which names the failed assertion:
+
+```{r}
+f <- function(x) {
+  assertNumber(x)
+}
+e <- tryCatch(f("a"), checkmate_error = identity)
+class(e)
+```
+
+This allows to handle failed assertions separately from other errors.
+Use the argument `.error.class` to add your own classes, e.g. to identify errors raised by your package:
+
+```{r}
+f <- function(x) {
+  assertNumber(x, .error.class = c("mypkg_invalid_x", "mypkg_error"))
+}
+tryCatch(f("a"), mypkg_error = function(e) conditionMessage(e))
+```
+
+If assertions are collected in an `AssertCollection`, pass `.error.class` to `reportAssertions()` instead.
+
 ## Argument Checks for the Lazy
 
 The following functions allow a special syntax to define argument checks using a special format specification.
@@ -265,7 +289,9 @@ print(testSquareMatrix)
 expect_square_matrix = makeExpectationFunction(checkSquareMatrix)
 print(expect_square_matrix)
 ```
-Note that all the additional arguments `.var.name`, `add`, `info` and `label` are automatically joined with the function arguments of your custom check function.
+Note that all the additional arguments `.var.name`, `add`, `.error.class`, `info` and `label` are automatically joined with the function arguments of your custom check function.
+The class of the condition is derived from the name of the check function, here `checkmate_square_matrix`.
+Set the argument `type.class` of `makeAssertionFunction` to use a class with the prefix of your own package instead.
 Also note that if you define these functions inside an R package, the constructors are called at build-time (thus, there is no negative impact on the runtime).
 
 ## Calling checkmate from C/C++

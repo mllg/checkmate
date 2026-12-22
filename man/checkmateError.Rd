@@ -26,6 +26,12 @@ All failed assertions of this package inherit from class \dQuote{checkmate_error
 handled separately from other errors, e.g. with \code{tryCatch(..., checkmate_error = function(e) ...)}.
 As the condition also inherits from \dQuote{simpleError}, handlers for simple errors apply, too.
 
+Most conditions have an additional class naming the assertion which failed, e.g.
+\dQuote{checkmate_data_frame} for \code{\link{assertDataFrame}}, \dQuote{checkmate_match_arg} for \code{\link{matchArg}} or
+\dQuote{checkmate_assertions} for \code{\link{reportAssertions}}.
+Note that this class does not tell why the assertion failed.
+All functions which signal the condition have an argument \code{.error.class} to prepend custom classes.
+
 The function only creates the condition. Use \code{\link[base]{stop}} to signal it.
 
 Errors caused by invalid use of the package, e.g. a malformed rule in \code{\link{qassert}},
@@ -35,6 +41,13 @@ The same holds for errors thrown by the C function \code{qassert} exported for o
 \examples{
 f = function(x) assertNumber(x)
 tryCatch(f("a"), checkmate_error = conditionMessage)
+
+# Handle a specific assertion
+tryCatch(f("a"), checkmate_number = conditionMessage)
+
+# Provide a custom class
+f = function(x) assertNumber(x, .error.class = "my_error")
+tryCatch(f("a"), my_error = conditionMessage)
 
 # Signal a custom condition
 tryCatch(
