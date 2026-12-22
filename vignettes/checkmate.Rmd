@@ -109,7 +109,8 @@ combination of the specified checks, and that the former is the default.
 
 ## Handling failed assertions
 
-All failed assertions signal a condition of class `checkmate_error`, preceded by a class which names the failed assertion:
+All failed assertions signal a condition of class `checkmate_error`.
+For most functions it is preceded by a class which names the failed assertion (exceptions are `assert()`, `qassert()` and `qassertr()`):
 
 ```{r}
 f <- function(x) {

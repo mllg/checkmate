@@ -1,11 +1,14 @@
 mstop = function(msg, ..., call. = NULL, error.class = NULL, type.class = NULL) {
   assertErrorClass(error.class)
-  stop(checkmateError(sprintf(msg, ...), call., c(error.class, type.class)))
+  assertErrorClass(type.class, "type.class")
+  # custom check functions may return more than one message
+  msg = paste0(sprintf(msg, ...), collapse = "\n")
+  stop(checkmateError(msg, call., c(error.class, type.class)))
 }
 
 # Must be called before classes are combined: c() would coerce invalid values to strings.
-assertErrorClass = function(error.class) {
-  assertCharacter(error.class, min.chars = 1L, any.missing = FALSE, null.ok = TRUE, .var.name = ".error.class")
+assertErrorClass = function(class, name = ".error.class") {
+  assertCharacter(class, min.chars = 1L, any.missing = FALSE, null.ok = TRUE, .var.name = name)
 }
 
 # Derives the class of the signaled condition from the name of a check function, e.g.

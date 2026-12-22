@@ -9,7 +9,9 @@
   the condition.
 * New argument `type.class` for `makeAssertionFunction()` to set the class for
   custom assertions. Functions created with this version of
-  `makeAssertionFunction()` require at least this version at runtime.
+  `makeAssertionFunction()` require at least this version at runtime. Packages
+  with functions created by an earlier version must be re-installed to get the
+  new classes and the argument `.error.class`.
 
 # Version 2.3.4
 * Removed deprecated calls to internal R functions.
