@@ -286,3 +286,17 @@ test_that("integer posix (#175)", {
   intSeq = seq(as.POSIXct("2000-01-01"), length.out = 31, by = "1 day")
   expect_true(qtest(intSeq, "P+"))
 })
+
+test_that("percent signs in the variable name are reported literally", {
+  a = 1
+  b = 2
+  x = 5
+  message_of = function(expr) conditionMessage(tryCatch(expr, error = identity))
+
+  expect_identical(message_of(qassert(a %in% b, "S1")),
+    "Assertion on 'a %in% b' failed. Must be of class 'string', not 'logical'.")
+  expect_identical(message_of(qassert(x, "S1", .var.name = "x %% 2")),
+    "Assertion on 'x %% 2' failed. Must be of class 'string', not 'double'.")
+  expect_identical(message_of(qassert(x, c("S1", "B1"), .var.name = "50% s")),
+    "Assertion on '50% s' failed. One of the following must apply:\n * Must be of class 'string', not 'double'\n * Must be of class 'logical', not 'double'.")
+})
