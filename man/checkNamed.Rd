@@ -72,9 +72,9 @@ names(x) = letters[1:3]
 testNamed(x, "unique")
 }
 \seealso{
-Other attributes: 
-\code{\link{checkClass}()},
-\code{\link{checkMultiClass}()},
-\code{\link{checkNames}()}
+Other attributes:
+\code{\link[=checkClass]{checkClass()}},
+\code{\link[=checkMultiClass]{checkMultiClass()}},
+\code{\link[=checkNames]{checkNames()}}
 }
 \concept{attributes}

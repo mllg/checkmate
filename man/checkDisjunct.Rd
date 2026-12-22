@@ -87,10 +87,10 @@ testDisjunct(1, "1")
 testDisjunct(1, as.integer(1))
 }
 \seealso{
-Other set: 
-\code{\link{checkChoice}()},
-\code{\link{checkPermutation}()},
-\code{\link{checkSetEqual}()},
-\code{\link{checkSubset}()}
+Other set:
+\code{\link[=checkChoice]{checkChoice()}},
+\code{\link[=checkPermutation]{checkPermutation()}},
+\code{\link[=checkSetEqual]{checkSetEqual()}},
+\code{\link[=checkSubset]{checkSubset()}}
 }
 \concept{set}

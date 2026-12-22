@@ -78,8 +78,8 @@ assertFalse = makeAssertionFunction(checkFalse)
 print(assertFalse)
 }
 \seealso{
-Other CustomConstructors: 
-\code{\link{makeExpectation}()},
-\code{\link{makeTest}()}
+Other CustomConstructors:
+\code{\link[=makeExpectation]{makeExpectation()}},
+\code{\link[=makeTest]{makeTest()}}
 }
 \concept{CustomConstructors}

@@ -221,34 +221,34 @@ testDataFrame(iris)
 testDataFrame(iris, types = c("numeric", "factor"), min.rows = 1, col.names = "named")
 }
 \seealso{
-Other compound: 
-\code{\link{checkArray}()},
-\code{\link{checkDataTable}()},
-\code{\link{checkMatrix}()},
-\code{\link{checkTibble}()}
+Other compound:
+\code{\link[=checkArray]{checkArray()}},
+\code{\link[=checkDataTable]{checkDataTable()}},
+\code{\link[=checkMatrix]{checkMatrix()}},
+\code{\link[=checkTibble]{checkTibble()}}
 
-Other basetypes: 
-\code{\link{checkArray}()},
-\code{\link{checkAtomic}()},
-\code{\link{checkAtomicVector}()},
-\code{\link{checkCharacter}()},
-\code{\link{checkComplex}()},
-\code{\link{checkDate}()},
-\code{\link{checkDouble}()},
-\code{\link{checkEnvironment}()},
-\code{\link{checkFactor}()},
-\code{\link{checkFormula}()},
-\code{\link{checkFunction}()},
-\code{\link{checkInteger}()},
-\code{\link{checkIntegerish}()},
-\code{\link{checkList}()},
-\code{\link{checkLogical}()},
-\code{\link{checkMatrix}()},
-\code{\link{checkNull}()},
-\code{\link{checkNumeric}()},
-\code{\link{checkPOSIXct}()},
-\code{\link{checkRaw}()},
-\code{\link{checkVector}()}
+Other basetypes:
+\code{\link[=checkArray]{checkArray()}},
+\code{\link[=checkAtomic]{checkAtomic()}},
+\code{\link[=checkAtomicVector]{checkAtomicVector()}},
+\code{\link[=checkCharacter]{checkCharacter()}},
+\code{\link[=checkComplex]{checkComplex()}},
+\code{\link[=checkDate]{checkDate()}},
+\code{\link[=checkDouble]{checkDouble()}},
+\code{\link[=checkEnvironment]{checkEnvironment()}},
+\code{\link[=checkFactor]{checkFactor()}},
+\code{\link[=checkFormula]{checkFormula()}},
+\code{\link[=checkFunction]{checkFunction()}},
+\code{\link[=checkInteger]{checkInteger()}},
+\code{\link[=checkIntegerish]{checkIntegerish()}},
+\code{\link[=checkList]{checkList()}},
+\code{\link[=checkLogical]{checkLogical()}},
+\code{\link[=checkMatrix]{checkMatrix()}},
+\code{\link[=checkNull]{checkNull()}},
+\code{\link[=checkNumeric]{checkNumeric()}},
+\code{\link[=checkPOSIXct]{checkPOSIXct()}},
+\code{\link[=checkRaw]{checkRaw()}},
+\code{\link[=checkVector]{checkVector()}}
 }
 \concept{basetypes}
 \concept{compound}

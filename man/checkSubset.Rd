@@ -113,10 +113,10 @@ testSubset(1, "1")
 testSubset(1, as.integer(1))
 }
 \seealso{
-Other set: 
-\code{\link{checkChoice}()},
-\code{\link{checkDisjunct}()},
-\code{\link{checkPermutation}()},
-\code{\link{checkSetEqual}()}
+Other set:
+\code{\link[=checkChoice]{checkChoice()}},
+\code{\link[=checkDisjunct]{checkDisjunct()}},
+\code{\link[=checkPermutation]{checkPermutation()}},
+\code{\link[=checkSetEqual]{checkSetEqual()}}
 }
 \concept{set}

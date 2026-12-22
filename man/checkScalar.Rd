@@ -93,12 +93,12 @@ testScalar(1)
 testScalar(1:10)
 }
 \seealso{
-Other scalars: 
-\code{\link{checkCount}()},
-\code{\link{checkFlag}()},
-\code{\link{checkInt}()},
-\code{\link{checkNumber}()},
-\code{\link{checkScalarNA}()},
-\code{\link{checkString}()}
+Other scalars:
+\code{\link[=checkCount]{checkCount()}},
+\code{\link[=checkFlag]{checkFlag()}},
+\code{\link[=checkInt]{checkInt()}},
+\code{\link[=checkNumber]{checkNumber()}},
+\code{\link[=checkScalarNA]{checkScalarNA()}},
+\code{\link[=checkString]{checkString()}}
 }
 \concept{scalars}

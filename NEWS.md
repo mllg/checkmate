@@ -1,4 +1,4 @@
-# Version 2.3.3
+# Version 2.3.4
 * Removed deprecated calls to internal R functions.
 
 # Version 2.3.3

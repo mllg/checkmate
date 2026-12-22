@@ -84,10 +84,10 @@ testPermutation(c(NA, 1, 2), c(1, 2, NA))
 testPermutation(c(NA, 1, 2), c(1, 2, NA), na.ok = FALSE)
 }
 \seealso{
-Other set: 
-\code{\link{checkChoice}()},
-\code{\link{checkDisjunct}()},
-\code{\link{checkSetEqual}()},
-\code{\link{checkSubset}()}
+Other set:
+\code{\link[=checkChoice]{checkChoice()}},
+\code{\link[=checkDisjunct]{checkDisjunct()}},
+\code{\link[=checkSetEqual]{checkSetEqual()}},
+\code{\link[=checkSubset]{checkSubset()}}
 }
 \concept{set}

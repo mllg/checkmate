@@ -223,10 +223,10 @@ testTibble(x)
 testTibble(x, nrow = 150, any.missing = FALSE)
 }
 \seealso{
-Other compound: 
-\code{\link{checkArray}()},
-\code{\link{checkDataFrame}()},
-\code{\link{checkDataTable}()},
-\code{\link{checkMatrix}()}
+Other compound:
+\code{\link[=checkArray]{checkArray()}},
+\code{\link[=checkDataFrame]{checkDataFrame()}},
+\code{\link[=checkDataTable]{checkDataTable()}},
+\code{\link[=checkMatrix]{checkMatrix()}}
 }
 \concept{compound}
