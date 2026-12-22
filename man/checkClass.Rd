@@ -20,7 +20,8 @@ assertClass(
   ordered = FALSE,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_class(
@@ -29,7 +30,8 @@ assert_class(
   ordered = FALSE,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testClass(x, classes, ordered = FALSE, null.ok = FALSE)
@@ -67,6 +69,12 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
@@ -119,14 +127,14 @@ assert(
 testClass(x, "bar", ordered = TRUE)
 }
 \seealso{
-Other attributes: 
-\code{\link{checkMultiClass}()},
-\code{\link{checkNamed}()},
-\code{\link{checkNames}()}
+Other attributes:
+\code{\link[=checkMultiClass]{checkMultiClass()}},
+\code{\link[=checkNamed]{checkNamed()}},
+\code{\link[=checkNames]{checkNames()}}
 
-Other classes: 
-\code{\link{checkMultiClass}()},
-\code{\link{checkR6}()}
+Other classes:
+\code{\link[=checkMultiClass]{checkMultiClass()}},
+\code{\link[=checkR6]{checkR6()}}
 }
 \concept{attributes}
 \concept{classes}

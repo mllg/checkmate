@@ -20,7 +20,8 @@ assertSetEqual(
   ordered = FALSE,
   fmatch = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_set_equal(
@@ -29,7 +30,8 @@ assert_set_equal(
   ordered = FALSE,
   fmatch = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testSetEqual(x, y, ordered = FALSE, fmatch = FALSE)
@@ -69,6 +71,12 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
@@ -113,10 +121,10 @@ testSetEqual(1, "1")
 testSetEqual(1, as.integer(1))
 }
 \seealso{
-Other set: 
-\code{\link{checkChoice}()},
-\code{\link{checkDisjunct}()},
-\code{\link{checkPermutation}()},
-\code{\link{checkSubset}()}
+Other set:
+\code{\link[=checkChoice]{checkChoice()}},
+\code{\link[=checkDisjunct]{checkDisjunct()}},
+\code{\link[=checkPermutation]{checkPermutation()}},
+\code{\link[=checkSubset]{checkSubset()}}
 }
 \concept{set}

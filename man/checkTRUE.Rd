@@ -13,9 +13,21 @@ checkTRUE(x, na.ok = FALSE)
 
 check_true(x, na.ok = FALSE)
 
-assertTRUE(x, na.ok = FALSE, .var.name = vname(x), add = NULL)
+assertTRUE(
+  x,
+  na.ok = FALSE,
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
-assert_true(x, na.ok = FALSE, .var.name = vname(x), add = NULL)
+assert_true(
+  x,
+  na.ok = FALSE,
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
 testTRUE(x, na.ok = FALSE)
 
@@ -34,6 +46,12 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
 }
 \value{
 Depending on the function prefix:

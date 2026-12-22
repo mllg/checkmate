@@ -42,7 +42,8 @@ assertAtomic(
   unique = FALSE,
   names = NULL,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_atomic(
@@ -55,7 +56,8 @@ assert_atomic(
   unique = FALSE,
   names = NULL,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testAtomic(
@@ -128,6 +130,12 @@ the heuristic implemented in \code{\link{vname}}.}
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
 
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
+
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
 See \code{\link[testthat]{expect_that}}.}
@@ -164,32 +172,32 @@ For details, see \url{https://stat.ethz.ch/pipermail/r-devel/2023-September/0828
 testAtomic(letters, min.len = 1L, any.missing = FALSE)
 }
 \seealso{
-Other basetypes: 
-\code{\link{checkArray}()},
-\code{\link{checkAtomicVector}()},
-\code{\link{checkCharacter}()},
-\code{\link{checkComplex}()},
-\code{\link{checkDataFrame}()},
-\code{\link{checkDate}()},
-\code{\link{checkDouble}()},
-\code{\link{checkEnvironment}()},
-\code{\link{checkFactor}()},
-\code{\link{checkFormula}()},
-\code{\link{checkFunction}()},
-\code{\link{checkInteger}()},
-\code{\link{checkIntegerish}()},
-\code{\link{checkList}()},
-\code{\link{checkLogical}()},
-\code{\link{checkMatrix}()},
-\code{\link{checkNull}()},
-\code{\link{checkNumeric}()},
-\code{\link{checkPOSIXct}()},
-\code{\link{checkRaw}()},
-\code{\link{checkVector}()}
+Other basetypes:
+\code{\link[=checkArray]{checkArray()}},
+\code{\link[=checkAtomicVector]{checkAtomicVector()}},
+\code{\link[=checkCharacter]{checkCharacter()}},
+\code{\link[=checkComplex]{checkComplex()}},
+\code{\link[=checkDataFrame]{checkDataFrame()}},
+\code{\link[=checkDate]{checkDate()}},
+\code{\link[=checkDouble]{checkDouble()}},
+\code{\link[=checkEnvironment]{checkEnvironment()}},
+\code{\link[=checkFactor]{checkFactor()}},
+\code{\link[=checkFormula]{checkFormula()}},
+\code{\link[=checkFunction]{checkFunction()}},
+\code{\link[=checkInteger]{checkInteger()}},
+\code{\link[=checkIntegerish]{checkIntegerish()}},
+\code{\link[=checkList]{checkList()}},
+\code{\link[=checkLogical]{checkLogical()}},
+\code{\link[=checkMatrix]{checkMatrix()}},
+\code{\link[=checkNull]{checkNull()}},
+\code{\link[=checkNumeric]{checkNumeric()}},
+\code{\link[=checkPOSIXct]{checkPOSIXct()}},
+\code{\link[=checkRaw]{checkRaw()}},
+\code{\link[=checkVector]{checkVector()}}
 
-Other atomicvector: 
-\code{\link{checkAtomicVector}()},
-\code{\link{checkVector}()}
+Other atomicvector:
+\code{\link[=checkAtomicVector]{checkAtomicVector()}},
+\code{\link[=checkVector]{checkVector()}}
 }
 \concept{atomicvector}
 \concept{basetypes}

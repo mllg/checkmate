@@ -29,7 +29,7 @@ check_posixct = checkPOSIXct
 #' @include makeAssertion.R
 #' @template assert
 #' @rdname checkPOSIXct
-assertPOSIXct = makeAssertionFunction(checkPOSIXct, c.fun = "c_check_posixct", use.namespace = FALSE)
+assertPOSIXct = makeAssertionFunction(checkPOSIXct, c.fun = "c_check_posixct", use.namespace = FALSE, type.class = "checkmate_posixct")
 
 #' @export
 #' @rdname checkPOSIXct

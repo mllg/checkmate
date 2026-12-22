@@ -14,9 +14,21 @@ checkScalarNA(x, null.ok = FALSE)
 
 check_scalar_na(x, null.ok = FALSE)
 
-assertScalarNA(x, null.ok = FALSE, .var.name = vname(x), add = NULL)
+assertScalarNA(
+  x,
+  null.ok = FALSE,
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
-assert_scalar_na(x, null.ok = FALSE, .var.name = vname(x), add = NULL)
+assert_scalar_na(
+  x,
+  null.ok = FALSE,
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
 testScalarNA(x, null.ok = FALSE)
 
@@ -38,6 +50,12 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
@@ -74,12 +92,12 @@ testScalarNA(NA_real_)
 testScalarNA(rep(NA, 2))
 }
 \seealso{
-Other scalars: 
-\code{\link{checkCount}()},
-\code{\link{checkFlag}()},
-\code{\link{checkInt}()},
-\code{\link{checkNumber}()},
-\code{\link{checkScalar}()},
-\code{\link{checkString}()}
+Other scalars:
+\code{\link[=checkCount]{checkCount()}},
+\code{\link[=checkFlag]{checkFlag()}},
+\code{\link[=checkInt]{checkInt()}},
+\code{\link[=checkNumber]{checkNumber()}},
+\code{\link[=checkScalar]{checkScalar()}},
+\code{\link[=checkString]{checkString()}}
 }
 \concept{scalars}

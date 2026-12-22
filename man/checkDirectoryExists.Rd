@@ -20,9 +20,21 @@ checkDirectoryExists(x, access = "")
 
 check_directory_exists(x, access = "")
 
-assertDirectoryExists(x, access = "", .var.name = vname(x), add = NULL)
+assertDirectoryExists(
+  x,
+  access = "",
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
-assert_directory_exists(x, access = "", .var.name = vname(x), add = NULL)
+assert_directory_exists(
+  x,
+  access = "",
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
 testDirectoryExists(x, access = "")
 
@@ -32,9 +44,21 @@ expect_directory_exists(x, access = "", info = NULL, label = vname(x))
 
 checkDirectory(x, access = "")
 
-assertDirectory(x, access = "", .var.name = vname(x), add = NULL)
+assertDirectory(
+  x,
+  access = "",
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
-assert_directory(x, access = "", .var.name = vname(x), add = NULL)
+assert_directory(
+  x,
+  access = "",
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
 testDirectory(x, access = "")
 
@@ -57,6 +81,12 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
@@ -99,9 +129,9 @@ testDirectory(R.home(), "r")
 testDirectory(R.home(), "rw")
 }
 \seealso{
-Other filesystem: 
-\code{\link{checkAccess}()},
-\code{\link{checkFileExists}()},
-\code{\link{checkPathForOutput}()}
+Other filesystem:
+\code{\link[=checkAccess]{checkAccess()}},
+\code{\link[=checkFileExists]{checkFileExists()}},
+\code{\link[=checkPathForOutput]{checkPathForOutput()}}
 }
 \concept{filesystem}

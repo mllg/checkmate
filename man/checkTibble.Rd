@@ -57,7 +57,8 @@ assertTibble(
   col.names = NULL,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_tibble(
@@ -75,7 +76,8 @@ assert_tibble(
   col.names = NULL,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testTibble(
@@ -187,6 +189,12 @@ the heuristic implemented in \code{\link{vname}}.}
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
 
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
+
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
 See \code{\link[testthat]{expect_that}}.}
@@ -223,10 +231,10 @@ testTibble(x)
 testTibble(x, nrow = 150, any.missing = FALSE)
 }
 \seealso{
-Other compound: 
-\code{\link{checkArray}()},
-\code{\link{checkDataFrame}()},
-\code{\link{checkDataTable}()},
-\code{\link{checkMatrix}()}
+Other compound:
+\code{\link[=checkArray]{checkArray()}},
+\code{\link[=checkDataFrame]{checkDataFrame()}},
+\code{\link[=checkDataTable]{checkDataTable()}},
+\code{\link[=checkMatrix]{checkMatrix()}}
 }
 \concept{compound}

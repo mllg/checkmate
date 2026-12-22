@@ -23,9 +23,9 @@ check_os = checkOS
 #' @include makeAssertion.R
 #' @template assert
 #' @rdname checkOS
-assertOS = function(os, add = NULL, .var.name = NULL) {
+assertOS = function(os, add = NULL, .var.name = NULL, .error.class = NULL) {
   res = checkOS(os)
-  makeAssertion(os, res, .var.name %??% "Operating System", add)
+  makeAssertion(os, res, .var.name %??% "Operating System", add, .error.class, "checkmate_os")
 }
 
 #' @export

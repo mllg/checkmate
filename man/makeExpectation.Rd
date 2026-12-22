@@ -69,8 +69,9 @@ expect_false = makeExpectationFunction(checkFalse)
 print(expect_false)
 }
 \seealso{
-Other CustomConstructors: 
-\code{\link{makeAssertion}()},
-\code{\link{makeTest}()}
+Other CustomConstructors:
+\code{\link[=checkmateError]{checkmateError()}},
+\code{\link[=makeAssertion]{makeAssertion()}},
+\code{\link[=makeTest]{makeTest()}}
 }
 \concept{CustomConstructors}

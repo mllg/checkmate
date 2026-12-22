@@ -208,6 +208,7 @@ export(check_subset)
 export(check_tibble)
 export(check_true)
 export(check_vector)
+export(checkmateError)
 export(expect_access)
 export(expect_array)
 export(expect_atomic)
@@ -372,10 +373,12 @@ export(vname)
 export(wf)
 export(wl)
 importFrom(stats,setNames)
-importFrom(utils,getFromNamespace)
-importFrom(utils,head)
-importFrom(utils,packageVersion)
-importFrom(utils,tail)
+importFrom(utils,
+  getFromNamespace,
+  head,
+  packageVersion,
+  tail
+)
 useDynLib(checkmate,c_all_missing)
 useDynLib(checkmate,c_any_infinite)
 useDynLib(checkmate,c_any_missing)

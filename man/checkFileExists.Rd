@@ -24,7 +24,8 @@ assertFileExists(
   access = "",
   extension = NULL,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_file_exists(
@@ -32,7 +33,8 @@ assert_file_exists(
   access = "",
   extension = NULL,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testFileExists(x, access = "", extension = NULL)
@@ -49,9 +51,23 @@ expect_file_exists(
 
 checkFile(x, access = "", extension = NULL)
 
-assertFile(x, access = "", extension = NULL, .var.name = vname(x), add = NULL)
+assertFile(
+  x,
+  access = "",
+  extension = NULL,
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
-assert_file(x, access = "", extension = NULL, .var.name = vname(x), add = NULL)
+assert_file(
+  x,
+  access = "",
+  extension = NULL,
+  .var.name = vname(x),
+  add = NULL,
+  .error.class = NULL
+)
 
 testFile(x, access = "", extension = NULL)
 
@@ -75,6 +91,12 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
@@ -118,9 +140,9 @@ testFileExists(file.path(R.home(), "COPYING"), access = "r")
 testFileExists(file.path(R.home(), "COPYING"), access = "rw")
 }
 \seealso{
-Other filesystem: 
-\code{\link{checkAccess}()},
-\code{\link{checkDirectoryExists}()},
-\code{\link{checkPathForOutput}()}
+Other filesystem:
+\code{\link[=checkAccess]{checkAccess()}},
+\code{\link[=checkDirectoryExists]{checkDirectoryExists()}},
+\code{\link[=checkPathForOutput]{checkPathForOutput()}}
 }
 \concept{filesystem}

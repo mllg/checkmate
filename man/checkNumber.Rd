@@ -36,7 +36,8 @@ assertNumber(
   finite = FALSE,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_number(
@@ -47,7 +48,8 @@ assert_number(
   finite = FALSE,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testNumber(
@@ -106,6 +108,12 @@ the heuristic implemented in \code{\link{vname}}.}
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
 
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
+
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
 See \code{\link[testthat]{expect_that}}.}
@@ -145,12 +153,12 @@ testNumber(1)
 testNumber(1:2)
 }
 \seealso{
-Other scalars: 
-\code{\link{checkCount}()},
-\code{\link{checkFlag}()},
-\code{\link{checkInt}()},
-\code{\link{checkScalar}()},
-\code{\link{checkScalarNA}()},
-\code{\link{checkString}()}
+Other scalars:
+\code{\link[=checkCount]{checkCount()}},
+\code{\link[=checkFlag]{checkFlag()}},
+\code{\link[=checkInt]{checkInt()}},
+\code{\link[=checkScalar]{checkScalar()}},
+\code{\link[=checkScalarNA]{checkScalarNA()}},
+\code{\link[=checkString]{checkString()}}
 }
 \concept{scalars}

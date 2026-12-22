@@ -51,8 +51,9 @@ testFalse = makeTestFunction(checkFalse)
 print(testFalse)
 }
 \seealso{
-Other CustomConstructors: 
-\code{\link{makeAssertion}()},
-\code{\link{makeExpectation}()}
+Other CustomConstructors:
+\code{\link[=checkmateError]{checkmateError()}},
+\code{\link[=makeAssertion]{makeAssertion()}},
+\code{\link[=makeExpectation]{makeExpectation()}}
 }
 \concept{CustomConstructors}

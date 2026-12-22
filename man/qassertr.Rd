@@ -6,7 +6,7 @@
 \alias{qexpectr}
 \title{Quick recursive arguments checks on lists and data frames}
 \usage{
-qassertr(x, rules, .var.name = vname(x))
+qassertr(x, rules, .var.name = vname(x), .error.class = NULL)
 
 qtestr(x, rules, depth = 1L)
 
@@ -23,6 +23,11 @@ Set of rules. See \code{\link{qtest}}}
 \item{.var.name}{[\code{character(1)}]\cr
 Name of the checked object to print in error messages. Defaults to
 the heuristic implemented in \code{\link{vname}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.}
 
 \item{depth}{[\code{integer(1)}]\cr
 Maximum recursion depth. Defaults to \dQuote{1} to directly check list elements or

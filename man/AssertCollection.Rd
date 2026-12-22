@@ -8,11 +8,16 @@
 \usage{
 makeAssertCollection()
 
-reportAssertions(collection)
+reportAssertions(collection, .error.class = NULL)
 }
 \arguments{
 \item{collection}{[\code{AssertCollection}]\cr
 Object of type \dQuote{AssertCollection} (constructed via \code{makeAssertCollection}).}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.}
 }
 \value{
 \code{makeAssertCollection()} returns an object of class \dQuote{AssertCollection} and
@@ -25,6 +30,8 @@ closure you can pass to all functions of the \code{assert*}-family.
 All messages get collected and can be reported with \code{reportAssertions()}.
 Alternatively, you can easily write your own report function or customize the the output of
 the report function to a certain degree.
+The condition signaled by \code{reportAssertions()} has class \dQuote{checkmate_assertions}.
+The collection only stores messages, i.e. the classes of the individual assertions are not reported.
 See the example on how to push custom messages or retrieve all stored messages.
 }
 \examples{

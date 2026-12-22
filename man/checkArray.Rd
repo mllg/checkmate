@@ -39,7 +39,8 @@ assertArray(
   max.d = NULL,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_array(
@@ -51,7 +52,8 @@ assert_array(
   max.d = NULL,
   null.ok = FALSE,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testArray(
@@ -123,6 +125,12 @@ the heuristic implemented in \code{\link{vname}}.}
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
 
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
+
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
 See \code{\link[testthat]{expect_that}}.}
@@ -156,34 +164,34 @@ Check if an argument is an array
 checkArray(array(1:27, dim = c(3, 3, 3)), d = 3)
 }
 \seealso{
-Other basetypes: 
-\code{\link{checkAtomic}()},
-\code{\link{checkAtomicVector}()},
-\code{\link{checkCharacter}()},
-\code{\link{checkComplex}()},
-\code{\link{checkDataFrame}()},
-\code{\link{checkDate}()},
-\code{\link{checkDouble}()},
-\code{\link{checkEnvironment}()},
-\code{\link{checkFactor}()},
-\code{\link{checkFormula}()},
-\code{\link{checkFunction}()},
-\code{\link{checkInteger}()},
-\code{\link{checkIntegerish}()},
-\code{\link{checkList}()},
-\code{\link{checkLogical}()},
-\code{\link{checkMatrix}()},
-\code{\link{checkNull}()},
-\code{\link{checkNumeric}()},
-\code{\link{checkPOSIXct}()},
-\code{\link{checkRaw}()},
-\code{\link{checkVector}()}
+Other basetypes:
+\code{\link[=checkAtomic]{checkAtomic()}},
+\code{\link[=checkAtomicVector]{checkAtomicVector()}},
+\code{\link[=checkCharacter]{checkCharacter()}},
+\code{\link[=checkComplex]{checkComplex()}},
+\code{\link[=checkDataFrame]{checkDataFrame()}},
+\code{\link[=checkDate]{checkDate()}},
+\code{\link[=checkDouble]{checkDouble()}},
+\code{\link[=checkEnvironment]{checkEnvironment()}},
+\code{\link[=checkFactor]{checkFactor()}},
+\code{\link[=checkFormula]{checkFormula()}},
+\code{\link[=checkFunction]{checkFunction()}},
+\code{\link[=checkInteger]{checkInteger()}},
+\code{\link[=checkIntegerish]{checkIntegerish()}},
+\code{\link[=checkList]{checkList()}},
+\code{\link[=checkLogical]{checkLogical()}},
+\code{\link[=checkMatrix]{checkMatrix()}},
+\code{\link[=checkNull]{checkNull()}},
+\code{\link[=checkNumeric]{checkNumeric()}},
+\code{\link[=checkPOSIXct]{checkPOSIXct()}},
+\code{\link[=checkRaw]{checkRaw()}},
+\code{\link[=checkVector]{checkVector()}}
 
-Other compound: 
-\code{\link{checkDataFrame}()},
-\code{\link{checkDataTable}()},
-\code{\link{checkMatrix}()},
-\code{\link{checkTibble}()}
+Other compound:
+\code{\link[=checkDataFrame]{checkDataFrame()}},
+\code{\link[=checkDataTable]{checkDataTable()}},
+\code{\link[=checkMatrix]{checkMatrix()}},
+\code{\link[=checkTibble]{checkTibble()}}
 }
 \concept{basetypes}
 \concept{compound}

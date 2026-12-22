@@ -3,12 +3,15 @@
 #'
 #' @param collection [\code{AssertCollection}]\cr
 #'  Object of type \dQuote{AssertCollection} (constructed via \code{makeAssertCollection}).
+#' @template error.class
 #' @description
 #' The function \code{makeAssertCollection()} returns a simple stack-like
 #' closure you can pass to all functions of the \code{assert*}-family.
 #' All messages get collected and can be reported with \code{reportAssertions()}.
 #' Alternatively, you can easily write your own report function or customize the the output of
 #' the report function to a certain degree.
+#' The condition signaled by \code{reportAssertions()} has class \dQuote{checkmate_assertions}.
+#' The collection only stores messages, i.e. the classes of the individual assertions are not reported.
 #' See the example on how to push custom messages or retrieve all stored messages.
 #' @return \code{makeAssertCollection()} returns an object of class \dQuote{AssertCollection} and
 #'  \code{reportCollection} returns invisibly \code{TRUE} if no error is thrown (i.e., no message was
@@ -48,13 +51,14 @@ print.AssertCollection = function(x, ...) {
 
 #' @export
 #' @rdname AssertCollection
-reportAssertions = function(collection) {
+reportAssertions = function(collection, .error.class = NULL) {
   assertClass(collection, "AssertCollection")
   if (!collection$isEmpty()) {
     msgs = collection$getMessages()
     context = "%i assertions failed:"
     err = c(sprintf(context, length(msgs)), strwrap(msgs, prefix = " * "))
-    stop(simpleError(paste0(err, collapse = "\n"), call = sys.call(1L)))
+    assertErrorClass(.error.class)
+    stop(checkmateError(paste0(err, collapse = "\n"), call = sys.call(1L), class = c(.error.class, "checkmate_assertions")))
   }
   invisible(TRUE)
 }

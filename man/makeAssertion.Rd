@@ -5,14 +5,22 @@
 \alias{makeAssertionFunction}
 \title{Turn a Check into an Assertion}
 \usage{
-makeAssertion(x, res, var.name, collection)
+makeAssertion(
+  x,
+  res,
+  var.name,
+  collection,
+  error.class = NULL,
+  type.class = NULL
+)
 
 makeAssertionFunction(
   check.fun,
   c.fun = NULL,
   use.namespace = TRUE,
   coerce = FALSE,
-  env = parent.frame()
+  env = parent.frame(),
+  type.class = NULL
 )
 }
 \arguments{
@@ -31,6 +39,18 @@ Defaults to a heuristic name lookup.}
 If an \code{\link{AssertCollection}} is provided, the error message is stored
 in it. If \code{NULL}, an exception is raised if \code{res} is not
 \code{TRUE}.}
+
+\item{error.class}{[\code{character}]\cr
+Additional classes for the signaled condition, as passed to argument \code{.error.class} of any
+\code{assert*} function. Ignored if \code{collection} is provided.}
+
+\item{type.class}{[\code{character}]\cr
+Classes describing the assertion. These come after \code{error.class} and
+before the class \dQuote{checkmate_error}, see \code{\link{checkmateError}}.
+For \code{makeAssertionFunction}, the default \code{NULL} derives the class from the name of \code{check.fun}:
+the leading \dQuote{check} is removed, and the remainder is converted to snake case and prefixed with \dQuote{checkmate_}.
+E.g., the class for \code{checkDataFrame} is \dQuote{checkmate_data_frame}.
+Packages which define their own checks are advised to provide a class with their own prefix.}
 
 \item{check.fun}{[\code{function}]\cr
 Function which checks the input. Must return \code{TRUE} on success and a string with the error message otherwise.}
@@ -76,10 +96,15 @@ assertFalse = function(x, .var.name = vname(x), add = NULL) {
 # Alternative: Automatically create such a function
 assertFalse = makeAssertionFunction(checkFalse)
 print(assertFalse)
+
+# Customize the class of the signaled condition
+assertFalse = makeAssertionFunction(checkFalse, type.class = "mypkg_false")
+tryCatch(assertFalse(TRUE), mypkg_false = conditionMessage)
 }
 \seealso{
-Other CustomConstructors: 
-\code{\link{makeExpectation}()},
-\code{\link{makeTest}()}
+Other CustomConstructors:
+\code{\link[=checkmateError]{checkmateError()}},
+\code{\link[=makeExpectation]{makeExpectation()}},
+\code{\link[=makeTest]{makeTest()}}
 }
 \concept{CustomConstructors}

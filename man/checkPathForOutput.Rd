@@ -19,7 +19,8 @@ assertPathForOutput(
   overwrite = FALSE,
   extension = NULL,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 assert_path_for_output(
@@ -27,7 +28,8 @@ assert_path_for_output(
   overwrite = FALSE,
   extension = NULL,
   .var.name = vname(x),
-  add = NULL
+  add = NULL,
+  .error.class = NULL
 )
 
 testPathForOutput(x, overwrite = FALSE, extension = NULL)
@@ -60,6 +62,12 @@ the heuristic implemented in \code{\link{vname}}.}
 
 \item{add}{[\code{AssertCollection}]\cr
 Collection to store assertion messages. See \code{\link{AssertCollection}}.}
+
+\item{.error.class}{[\code{character}]\cr
+Additional classes for the condition signaled if the assertion fails, from most to least specific.
+These are prepended to the classes set by \pkg{checkmate}, see \code{\link{checkmateError}}.
+To keep successful assertions fast, the argument is only validated if the assertion fails.
+Ignored if \code{add} is provided.}
 
 \item{info}{[\code{character(1)}]\cr
 Extra information to be included in the message for the testthat reporter.
@@ -103,9 +111,9 @@ Paths are relative to the current working directory.
 testPathForOutput(file.path(tempdir(), "process.log"))
 }
 \seealso{
-Other filesystem: 
-\code{\link{checkAccess}()},
-\code{\link{checkDirectoryExists}()},
-\code{\link{checkFileExists}()}
+Other filesystem:
+\code{\link[=checkAccess]{checkAccess()}},
+\code{\link[=checkDirectoryExists]{checkDirectoryExists()}},
+\code{\link[=checkFileExists]{checkFileExists()}}
 }
 \concept{filesystem}
