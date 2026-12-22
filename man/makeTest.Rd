@@ -52,6 +52,7 @@ print(testFalse)
 }
 \seealso{
 Other CustomConstructors:
+\code{\link[=checkmateError]{checkmateError()}},
 \code{\link[=makeAssertion]{makeAssertion()}},
 \code{\link[=makeExpectation]{makeExpectation()}}
 }

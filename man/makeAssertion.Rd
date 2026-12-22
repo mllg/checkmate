@@ -79,6 +79,7 @@ print(assertFalse)
 }
 \seealso{
 Other CustomConstructors:
+\code{\link[=checkmateError]{checkmateError()}},
 \code{\link[=makeExpectation]{makeExpectation()}},
 \code{\link[=makeTest]{makeTest()}}
 }

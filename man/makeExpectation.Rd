@@ -70,6 +70,7 @@ print(expect_false)
 }
 \seealso{
 Other CustomConstructors:
+\code{\link[=checkmateError]{checkmateError()}},
 \code{\link[=makeAssertion]{makeAssertion()}},
 \code{\link[=makeTest]{makeTest()}}
 }

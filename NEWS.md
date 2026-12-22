@@ -1,3 +1,8 @@
+# Version 2.3.4.9000
+* Failed assertions now signal a condition of class `"checkmate_error"` which
+  inherits from `"simpleError"`. The condition can be created with the new
+  function `checkmateError()` (#76, #221).
+
 # Version 2.3.4
 * Removed deprecated calls to internal R functions.
 
