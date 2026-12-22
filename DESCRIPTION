@@ -27,7 +27,7 @@ Suggests:
     R6,
     fastmatch,
     data.table (>= 1.9.8),
-    devtools,
+    remotes,
     ggplot2,
     knitr,
     magrittr,
