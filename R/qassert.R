@@ -104,7 +104,7 @@
 qassert = function(x, rules, .var.name = vname(x)) {
   res = .Call(c_qassert, x, rules, FALSE)
   if (!isTRUE(res))
-    mstop(qmsg(res, .var.name), call. = sys.call(-1L))
+    mstop("%s", qmsg(res, .var.name), call. = sys.call(-1L))
   invisible(x)
 }
 

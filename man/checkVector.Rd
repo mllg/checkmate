@@ -161,32 +161,32 @@ Check if an argument is a vector
 testVector(letters, min.len = 1L, any.missing = FALSE)
 }
 \seealso{
-Other basetypes: 
-\code{\link{checkArray}()},
-\code{\link{checkAtomic}()},
-\code{\link{checkAtomicVector}()},
-\code{\link{checkCharacter}()},
-\code{\link{checkComplex}()},
-\code{\link{checkDataFrame}()},
-\code{\link{checkDate}()},
-\code{\link{checkDouble}()},
-\code{\link{checkEnvironment}()},
-\code{\link{checkFactor}()},
-\code{\link{checkFormula}()},
-\code{\link{checkFunction}()},
-\code{\link{checkInteger}()},
-\code{\link{checkIntegerish}()},
-\code{\link{checkList}()},
-\code{\link{checkLogical}()},
-\code{\link{checkMatrix}()},
-\code{\link{checkNull}()},
-\code{\link{checkNumeric}()},
-\code{\link{checkPOSIXct}()},
-\code{\link{checkRaw}()}
+Other basetypes:
+\code{\link[=checkArray]{checkArray()}},
+\code{\link[=checkAtomic]{checkAtomic()}},
+\code{\link[=checkAtomicVector]{checkAtomicVector()}},
+\code{\link[=checkCharacter]{checkCharacter()}},
+\code{\link[=checkComplex]{checkComplex()}},
+\code{\link[=checkDataFrame]{checkDataFrame()}},
+\code{\link[=checkDate]{checkDate()}},
+\code{\link[=checkDouble]{checkDouble()}},
+\code{\link[=checkEnvironment]{checkEnvironment()}},
+\code{\link[=checkFactor]{checkFactor()}},
+\code{\link[=checkFormula]{checkFormula()}},
+\code{\link[=checkFunction]{checkFunction()}},
+\code{\link[=checkInteger]{checkInteger()}},
+\code{\link[=checkIntegerish]{checkIntegerish()}},
+\code{\link[=checkList]{checkList()}},
+\code{\link[=checkLogical]{checkLogical()}},
+\code{\link[=checkMatrix]{checkMatrix()}},
+\code{\link[=checkNull]{checkNull()}},
+\code{\link[=checkNumeric]{checkNumeric()}},
+\code{\link[=checkPOSIXct]{checkPOSIXct()}},
+\code{\link[=checkRaw]{checkRaw()}}
 
-Other atomicvector: 
-\code{\link{checkAtomic}()},
-\code{\link{checkAtomicVector}()}
+Other atomicvector:
+\code{\link[=checkAtomic]{checkAtomic()}},
+\code{\link[=checkAtomicVector]{checkAtomicVector()}}
 }
 \concept{atomicvector}
 \concept{basetypes}

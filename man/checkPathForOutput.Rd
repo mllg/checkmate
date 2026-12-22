@@ -103,9 +103,9 @@ Paths are relative to the current working directory.
 testPathForOutput(file.path(tempdir(), "process.log"))
 }
 \seealso{
-Other filesystem: 
-\code{\link{checkAccess}()},
-\code{\link{checkDirectoryExists}()},
-\code{\link{checkFileExists}()}
+Other filesystem:
+\code{\link[=checkAccess]{checkAccess()}},
+\code{\link[=checkDirectoryExists]{checkDirectoryExists()}},
+\code{\link[=checkFileExists]{checkFileExists()}}
 }
 \concept{filesystem}

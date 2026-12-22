@@ -159,8 +159,8 @@ x = generator$new()
 checkR6(x, "Bar", cloneable = TRUE, public = "a")
 }
 \seealso{
-Other classes: 
-\code{\link{checkClass}()},
-\code{\link{checkMultiClass}()}
+Other classes:
+\code{\link[=checkClass]{checkClass()}},
+\code{\link[=checkMultiClass]{checkMultiClass()}}
 }
 \concept{classes}

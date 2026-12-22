@@ -70,3 +70,12 @@ test_that("qtestr / depth", {
   expect_false(qtestr(x, rules, depth = 2L))
   expect_false(qtestr(x, rules, depth = 3L))
 })
+
+test_that("percent signs in variable and element names are reported literally", {
+  message_of = function(expr) conditionMessage(tryCatch(expr, error = identity))
+
+  expect_identical(message_of(qassertr(list("50%" = 1), "S1", .var.name = "x")),
+    "Assertion on 'x', element '50%' (1), failed. Must be of class 'string', not 'double'.")
+  expect_identical(message_of(qassertr(list(1), "S1", .var.name = "a %in% b")),
+    "Assertion on 'a %in% b', element 1, failed. Must be of class 'string', not 'double'.")
+})

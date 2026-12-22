@@ -99,9 +99,9 @@ testDirectory(R.home(), "r")
 testDirectory(R.home(), "rw")
 }
 \seealso{
-Other filesystem: 
-\code{\link{checkAccess}()},
-\code{\link{checkFileExists}()},
-\code{\link{checkPathForOutput}()}
+Other filesystem:
+\code{\link[=checkAccess]{checkAccess()}},
+\code{\link[=checkFileExists]{checkFileExists()}},
+\code{\link[=checkPathForOutput]{checkPathForOutput()}}
 }
 \concept{filesystem}

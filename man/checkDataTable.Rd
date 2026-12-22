@@ -245,10 +245,10 @@ testDataTable(dt)
 testDataTable(dt, key = "Species", index = "Sepal.Length", any.missing = FALSE)
 }
 \seealso{
-Other compound: 
-\code{\link{checkArray}()},
-\code{\link{checkDataFrame}()},
-\code{\link{checkMatrix}()},
-\code{\link{checkTibble}()}
+Other compound:
+\code{\link[=checkArray]{checkArray()}},
+\code{\link[=checkDataFrame]{checkDataFrame()}},
+\code{\link[=checkMatrix]{checkMatrix()}},
+\code{\link[=checkTibble]{checkTibble()}}
 }
 \concept{compound}

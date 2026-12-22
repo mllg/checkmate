@@ -155,12 +155,12 @@ testInt(1)
 testInt(-1, lower = 0)
 }
 \seealso{
-Other scalars: 
-\code{\link{checkCount}()},
-\code{\link{checkFlag}()},
-\code{\link{checkNumber}()},
-\code{\link{checkScalar}()},
-\code{\link{checkScalarNA}()},
-\code{\link{checkString}()}
+Other scalars:
+\code{\link[=checkCount]{checkCount()}},
+\code{\link[=checkFlag]{checkFlag()}},
+\code{\link[=checkNumber]{checkNumber()}},
+\code{\link[=checkScalar]{checkScalar()}},
+\code{\link[=checkScalarNA]{checkScalarNA()}},
+\code{\link[=checkString]{checkString()}}
 }
 \concept{scalars}

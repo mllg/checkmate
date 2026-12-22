@@ -142,6 +142,11 @@ Useful links:
 \author{
 \strong{Maintainer}: Michel Lang \email{michellang@gmail.com} (\href{https://orcid.org/0000-0001-9754-0393}{ORCID})
 
+Authors:
+\itemize{
+  \item Michel Lang \email{michellang@gmail.com} (\href{https://orcid.org/0000-0001-9754-0393}{ORCID})
+}
+
 Other contributors:
 \itemize{
   \item Bernd Bischl \email{bernd_bischl@gmx.net} [contributor]
